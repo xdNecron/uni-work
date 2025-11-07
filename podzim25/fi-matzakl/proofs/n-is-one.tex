@@ -1,0 +1,35 @@
+% Created 2025-10-29 Wed 09:24
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{amsthm} \newcommand{\Z}{\mathbb{Z}} \newcommand{\Q}{\mathbb{Q}}
+\author{adameq}
+\date{\today}
+\title{}
+\hypersetup{
+ pdfauthor={adameq},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.34)}, 
+ pdflang={English}}
+\begin{document}
+
+\tableofcontents
+
+\uline{Nechť \(n,a \in \Z\). Dokažte, že pokud \(n|a\) a \(n|(a + 1)\), pak \(n = 1\) nebo \(n = -1\).}
+
+\begin{proof}
+  Nechť existují $k,m \in \Z$, pro která platí $a = kn$ a $a + 1 = mn$. Pak platí $kn + 1 = mn \Rightarrow 1 = mn - kn \Rightarrow 1 = (m-k)n$. Jelikož $(m - k) \in \Z$ a výslekem jeho součinu s $n$ je 1, pak $n = 1$ nebo $n = -1$.
+\end{proof}
+\end{document}

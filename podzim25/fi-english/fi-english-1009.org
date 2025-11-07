@@ -1,0 +1,43 @@
+:PROPERTIES:
+:END:
+#+title: EmLab
+#+author: adik
+#+filetags: :uni:
+
+* The Design and Architecture of Digital Systems Laboratory
+Reffered to as EmLab, stands for _Embedded Systems Lab_.
+
+** Research Achievements
+
+*** Spectrometer
+Developing algorithms and digitization parts for spectrometric systems for measuring neutron fluxes.
+
+*** Cube
+Collection of open-source tools to monitor, measure and visualize magnetic fields in 3D.
+
+Designed using commonly accesible components, which i like 😼
+
+New version is WIP, with the goal to make all of its hardware OSHW.
+
+#+attr_latex: :width 200px
+[[./.img/cube_mech.png]]
+
+#+attr_latex: :width 200px
+[[./.img/mag_vis.png]]
+
+#+attr_latex: :width 200px
+[[./.img/solenoid_vis.png]]
+
+** Current Research
+- Development of a system for detection and measurement of ionizing radiation
+- Development of an internal microphone for measuring internal vibrations for plants (partnership with Mendel Uni)
+- Algorithms for locomotion (or movement) of legged robots
+- Measurement instrumentation for magnetic fields
+
+** Other Activities
+Besides its research, EmLab also hosts courses for students to teach them hardware design and development for embedded systems.
+
+Microprocessors, _FPGA_
+
+* Summary
+Very cool but i wanna do the cybersec one.

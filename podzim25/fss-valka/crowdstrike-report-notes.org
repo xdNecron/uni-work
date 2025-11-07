@@ -1,0 +1,13 @@
+#+title: CrowdStrike incident - poznámky k práci
+
+* Z jaké píšu perspektivy?
+
+Jsem vedoucí IT oddělení firmy poskytující hosting služby výhradně na serverch s Windows. Všechny naše systémy používají verzi Windows, které nemají implementovaný patch pro danou chybu. Potřebujeme proto schválit update všech serverů na novější verzi Windows.
+
+* Co se stalo
+- Včera ráno (datum reportu je 20.7.2024) došlo k náhlému výpadku zařízení s Windows po celém světě. Postižená zařízení nebylo během výpadku možné vůbec používat, protože se neustále pokoušela restartovat sama sebe a chybu opravit. Násilné vypnutí zařízení chybu neopravilo. Výpadek pak vyřadil z provozu počítače v nemocnicích, bankách či dopravních službách, což jsou vše důležité součásti našich každodenních životů. Pro ilustraci přikládám vliv výpadku na zpoždění letů.
+- Kořen chyby se nacházel v programu Falcon firmy CrowdStrike, který je na serverech s Windows používán pro jejich zabezpečení — v podstatě takový antivirus pro servery. Při některé z kontrol, které Flacon na serveru provádí, neměl k provedení těchto kontrol dostatečnou autoritu a tato chyba pak uveldla celý systém do smyčky.
+- Na našich serverech používáme program Falcon a může u nás tedy dojít k podobné situaci. Z hlediska techického je potřeba, aby naše systémy podstoupily potřebné revize pro zabezpečení jejich plynulého chodu. Výpadek může také snížit důvěru stávajících a potenciálních klientů v námi poskytovanou službu. I proto bychom měli dbát na včasné zabezpečení systémů a zavedení opatření pro prevenci podobných incidentů.
+* Zdroje
+
+https://www.thebci.org/news/microsoft-s-global-it-outage-strategies-to-manage-it-downtime.html

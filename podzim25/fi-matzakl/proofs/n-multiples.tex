@@ -1,0 +1,41 @@
+% Created 2025-10-28 Tue 21:50
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{amsthm} \newcommand{\Z}{\mathbb{Z}}
+\author{adameq}
+\date{\today}
+\title{}
+\hypersetup{
+ pdfauthor={adameq},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.34)}, 
+ pdflang={English}}
+\begin{document}
+
+\tableofcontents
+
+\uline{Nechť \(n,a,b,x,y \in \Z\). Pokud \(n|a\) a \(n|b\), pak \(n|(ax + by)\).}
+
+\begin{proof}
+  Víme, že $a$ i $b$ jsou násobky čísla $n$. Vezměme proto čísla $l,m \in \Z$ pro která platí, že $a = ln$ a $b = mn$. Pak $ax$ je $x$-násobkem $l$-násobku čísla $n$ a $by$ je $y$-násobkem $m$-násobku čísla $n$. Pak:
+  $$
+  ax + by = ln \cdot x + mn \cdot y = \\
+  = lx \cdot n + my \cdot y = \\
+  = (lx + my) \cdot n.
+  $$
+  Jelikož $lx + my \in Z$, platí $n|(ax + by)$.\qed
+\end{proog}
+\end{document}

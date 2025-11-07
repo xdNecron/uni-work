@@ -1,0 +1,16 @@
+#+latex_header: \usepackage{amsthm} \newcommand{\Z}{\mathbb{Z}} \newcommand{\Q}{\mathbb{Q}}
+
+_Nechť $n,a \in \Z$. Dokažte, že pokud $n|a$ a $n|(a + 1)$, pak $n = 1$ nebo $n = -1$._
+
+#+begin_src latex
+\begin{proof}
+  Nechť existují $k,m \in \Z$, pro která platí $a = kn$ a $a + 1 = mn$. Pak platí $kn + 1 = mn \Rightarrow 1 = mn - kn \Rightarrow 1 = (m-k)n$. Jelikož $(m - k) \in \Z$ a výslekem jeho součinu s $n$ je 1, pak $n = 1$ nebo $n = -1$.
+\end{proof}
+#+end_src
+
+#+RESULTS:
+#+begin_export latex
+\begin{proof}
+  Nechť existují $k,m \in \Z$, pro která platí $a = kn$ a $a + 1 = mn$. Pak platí $kn + 1 = mn \Rightarrow 1 = mn - kn \Rightarrow 1 = (m-k)n$. Jelikož $(m - k) \in \Z$ a výslekem jeho součinu s $n$ je 1, pak $n = 1$ nebo $n = -1$.
+\end{proof}
+#+end_export

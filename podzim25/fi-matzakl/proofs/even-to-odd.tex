@@ -1,0 +1,39 @@
+% Created 2025-10-28 Tue 21:04
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{amsthm} \newcommand{\Z}{\mathbb{Z}}
+\author{adameq}
+\date{\today}
+\title{}
+\hypersetup{
+ pdfauthor={adameq},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.34)}, 
+ pdflang={English}}
+\begin{document}
+
+\tableofcontents
+
+\uline{Je-li \(n\) sudé, pak \(n^2 + 3n + 5\) je liché.}
+
+Číslo \(n\) je sudé právě tehdy, když \(\exists k \in \Z.n = 2k\). Naopak \(n\) je liché právě tehdy, když \(\exists l \in \Z.n = 2l + 1\). Po dosazení \(2k\) do rovnice dostaneme:
+
+\newline
+\[
+(2k)^2 + 3 \cdot 2k + 5 = 4k^2 + 6k + 5 = 2\underbrace{(2k^2 + 3k + 2)}_{l} + 1
+\]
+\qed
+\end{document}

@@ -1,0 +1,20 @@
+#+latex_header: \usepackage{amsthm} \newcommand{\Z}{\mathbb{Z}}
+
+_Nechť $n,a,b,x,y \in \Z$. Pokud $n|a$ a $n|b$, pak $n|(ax + by)$._
+
+#+begin_src latex
+\begin{proof}
+  Víme, že $a$ i $b$ jsou násobky čísla $n$. Vezměme proto čísla $l,m \in \Z$ pro která platí, že $a = ln$ a $b = mn$. Pak $ax$ je $x$-násobkem $l$-násobku čísla $n$ a $by$ je $y$-násobkem $m$-násobku čísla $n$. Pak:
+  $$
+  ax + by = ln \cdot x + mn \cdot y = lx \cdot n + my \cdot y = (lx + my) \cdot n.
+  $$
+  Jelikož $lx + my \in Z$, platí $n|(ax + by)$.\qed
+\end{proog}
+#+end_src
+
+#+RESULTS:
+#+begin_export latex
+\begin{proof}
+  Víme, že $a$ i $b$ jsou násobky čísla $n$. Vezměme proto čísla $l,m \in \Z$ pro která platí, že $ln = a$ a $mn = b$. Pak $ax$ je $x$-násobkem $l$-násobku čísla $n$ a $by$ je $y$-násobkem $m$-násobku čísla $n$. Dosazením do součtu pak dostaneme $lx \cdot n + my \cdot n$ \qed
+\end{proog}
+#+end_export

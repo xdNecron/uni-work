@@ -1,0 +1,16 @@
+#+latex_header: \usepackage{amsthm} \newcommand{\Z}{\mathbb{Z}}
+
+_Let $a \in \Z$. Prove that if $3|a$ and $2|a$, then $6|a$._
+
+If $\exists k, l \in \Z.3k = a \wedge 2l = a$, then $\exists m \in \Z.6m = a$. By consequence it is true that
+
+#+begin_src latex
+\newline
+\[
+2l = 6m = 2 \cdot \underbrace{(3m)}_{l}
+\]
+\[
+3k = 6m = 3 \cdot \underbrace{(2m)}_{k}
+\]
+\qed
+#+end_src

@@ -1,0 +1,9 @@
+#+title: Skupina B: úkol 1
+#+author: adameq a timo
+
+* Zadání pro kolegy :D
+
+** Výstup
+Mapa České republiky, ve které jsou zvýrazněné obce, do kterých si někdy někdo něco objednal. U každé zvýrazněné obce bude vypsaná *celková hodnota všech objednávek* a *počet objednávek*. Sytost zvýraznění se od procentuální části celkového prodeje v ČR.
+
+Klient dále přemýšlí, zda by u obcí mělo být zobrazeno i jejich jméno. Mělo by proto připravit se na možnou implementaci této funkce.
