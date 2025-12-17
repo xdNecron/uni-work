@@ -91,46 +91,64 @@ def average_from_list(source: list[OpenPackage]) -> float:
 def try_sell(warehouse: list[Package],
              max_amount: int, max_price: int) -> list[Package]:
 
-    process: list[OpenPackage] = []
+    package_count = len(warehouse)
+    process: list[list[int]] = []
     sell: list[Package] = []
-    pop_count: int = 0
+    tried_selling = 0
 
-    while len(warehouse) > 0 and max_amount > 0:
-        orig_count, price, doe = warehouse.pop()
+    for _ in range(package_count):
+        package = warehouse.pop()
+        count, price, _ = package
 
-        count = min(orig_count, max_amount)
-        max_amount -= count
+        process.append([count, price])
+        tried_selling += count
 
-        process.append([1, price])
+        sell.append(package)
 
+    current_price = average_from_list(process)
+
+    while tried_selling > max_amount or current_price > max_price \
+            and len(sell) > 0:
+        orig_count, price, doe = sell.pop()
+        tried_selling -= orig_count
+        can_sell_whole = False
+
+        process[-1][0] = 1
         current_price = average_from_list(process)
+        process[-1][0] = orig_count
 
         if current_price <= max_price:
-            process[-1][0] = count
             current_price = average_from_list(process)
 
-            if current_price > max_price:
-                while current_price > max_price and process[-1][0] > 1:
-                    process[-1][0] -= 1
-                    current_price = average_from_list(process)
+            while current_price > max_price:
+                process[-1][0] -= 1
+                current_price = average_from_list(process)
 
-                sell.append((process[-1][0], price, doe))
-                warehouse.append((count - process[-1][0], price, doe))
+            if process[-1][0] == orig_count and tried_selling < max_amount:
+                can_sell_whole = True
 
-                return sell
+        sell_limit = orig_count
 
-            sell.append((count, price, doe))
+        if tried_selling < max_amount and tried_selling < orig_count:
+            sell_limit = max_amount - tried_selling
 
-            if max_amount == 0:
-                warehouse.append((orig_count - count, price, doe))
+        will_sell = sell_limit if sell_limit < process[-1][0] \
+            else process[-1][0]
 
-            pop_count = 0
-        else:
-            pop_count += 1
-            sell.append((orig_count, price, doe))
+        if process[-1][0] > 0 and process[-1][0] < orig_count:
+            sell.append((will_sell, price, doe))
+            warehouse.append((orig_count - will_sell, price, doe))
+        elif process[-1][0] == orig_count:
+            if not can_sell_whole:
+                warehouse.append((orig_count, price, doe))
+            else:
+                if sell_limit < orig_count:
+                    sell.append((sell_limit, price, doe))
+                    warehouse.append((orig_count - sell_limit, price, doe))
+                else:
+                    sell.append((orig_count, price, doe))
 
-    for _ in range(pop_count):
-        warehouse.append(sell.pop())
+        process.pop()
 
     return sell
 
@@ -164,6 +182,10 @@ def main() -> None:
 
     store = pkgs.copy()
     assert try_sell(store, 500, 81) == [pkgA, pkgB, pkgC, pkgD]
+    assert store == []
+
+    store = [pkgA, pkgC, pkgB, pkgD]
+    assert try_sell(store, 500, 81) == [pkgD, pkgB, pkgC, pkgA]
     assert store == []
 
 

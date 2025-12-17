@@ -1,0 +1,17 @@
+#+title: Zprávy z vystoupení s experty
+#+author: Adam El-Dunia
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default-cs.org
+#+latex_header: \usepackage{nopageno}
+#+options: title:nil toc:nil
+
+#+include: "./no-1-1028.org::*Text" :only-contents t
+#+begin_export latex
+\pagebreak
+#+end_export
+
+#+include: "./no-2-1118.org::*Text" :only-contents t
+#+begin_export latex
+\pagebreak
+#+end_export
+
+#+include: "./no-3-1209.org::*Text" :only-contents t

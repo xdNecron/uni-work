@@ -1,0 +1,50 @@
+#+title: Recenze na seriál /Mr. Robot/
+#+author: Adam El-Dunia
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default-cs.org
+#+BIBLIOGRAPHY: bibliography.bib
+#+options: toc:nil num:nil
+
+
+/Mr. Robot/ [cite:@mrrobot] je seriál o čtyřech sériích od amerického režiséra Sama Esmaila z let 2015-2019. Příběh se odehrává v současné Americe a sleduje mladého bezpečnostního technika Elliota Aldersona (hraje Rami Malek) žijícího dvojí život – když zrovna nepracuje, tráví svůj čas hackováním ostatních. Po incidentu v Elliotově firmě se Elliot setkává s tajemnou postavou Pana Robota (hraje Christian Slater), který mu představí své hnutí /fsociety/ a jeho ničivý cíl – hacknout E-Corp, největší konglomerát na světě, zlikvidovat jejich veškeré finanční záznamy a tak se zbavit všech dluhů. Jelikož Elliot pracuje ve firmě, která E-Corpu poskytuje zabezpečení, je klíčovou součástí celého plánu. Nabídka v Elliotovi vyvolá vnitřní konflikt, který následně uvede do chodu řadu nepředvídatelných událostí, do které vtáhne i spoustu dalších mocných hráčů.
+
+Tématika hackování je tvůrci zpracována velmi dobře. V seriálu nenajdeme žádné přehnané vizuály či masivní hologramy; většinu času vidíme hackera za klávesnicí, který píše příkazy do terminálu. Většina nástrojů, které hackeři v seriálu používají, je autentická. Nástroje fiktivní jsou pak zjednodušením dalších nástrojů či celých nástrojových sad a některé hackovací procesy (např. mapování cíle či programování malwaru) nejsou v seriálu tolik obsaženy. Hackování tak sice ztrácí na autentičnosti, ale tvůrci tak dělají celé téma dostupnější širokému publiku, pro které by jinak byla úplná autentičnost přehlcující a nudná. Bohužel s postupným vývojem seriálu hackování ubývá a ve třetí sérii se stává spíše doplňujícím tématem a tvůrci se více zaměřují na vztahy a konflikty mezi jednotlivými subjekty. Avšak i přes změnu tématu seriál na kvalitě nijak neztrácí a kvalita storytellingu zůstává vysoká.
+
+Způsoby storytellingu, které tvůrci v průběhu seriálu využívají, drží diváka v nejistotě, napětí a zmatku. V první sérii směřuje celý příběh směrem k velkému hacku, jinak je však velmi chaotický. V každé epizodě se divák dozvídá nové informace, které ho dostanou do rozpaků, podobně jako Pan Robot rozhodil Elliota pozvánkou do /fsociety/. Tento způsob vyprávění je pro diváka těžko srozumitelný, ale dobře tak promítá na diváka Elliotovy prožitky. Mezi nejčastější nástroje tvůrců patří retrospektivy a odbočky do Elliotovy představivosti. Těmito odbočkami dávají tvůrci divákovi možnost nahlédnout do Elliotova vnitřního světa a poznat jeho postavu více do hloubky. Některé odbočky působí vyloženě jako výplň, v jiných je však důmyslně naznačen budoucí vývoj příběhu. Retrospektivami se pak odhalují úryvky z Elliotovy minulosti, které jsou klíčové pro pochopení vztahů mezi postavami.
+
+Divák pak v příběhu hraje roli Elliotova smyšleného kamaráda, což naznačuje i volba jména pilotní epizody[fn:1]. Tvůrci si tak vytváří dokonalý kontext pro monology a tvoří dojem, že divák je neoddělitelnou součástí celého příběhu. Zasazení diváka do příběhu spolu s volbou metod storytellingu dává seriálu originální formu a dokazuje, že se autoři nebojí experimentovat a dělat věci po svém.
+
+# Přínos pro diváka
+Otázky společenské a filosofické, kterými se seriál zabývá poskytují divákovi mnoho zajímavých a kontroverzních podnětů. Filosofie většiny postav vystupujících v seriálu je vystavěna na antisystémovém a antikorporátním postoji a divákovi jsou tak přirozeně předkládány otázky s tím spojené. Časté jsou zejména úvahy o morálce a spravedlnosti. Oproti této anarchistické ideologii staví kapitalistickou filosofii oligarchů a politiků, kteří si slovy Elliota "bez povolení hrají na bohy". Mezi hlavní filosofické motivy celého seriálu pak patří kontrast mezi mocnými hráči a „běžnými smrtelníky", kteří se mocné snaží dovést ke spravedlnosti svými vlastními metodami.
+
+Elliot se pak snaží v této ideové vřavě zorientovat a najít balanc, což se mu ne vždy daří. Na svojí cestě potká mnoho pozoruhodných lidí, každého se svým unikátním (a často extrémním až zvráceným) pohledem na svět. A naneštěstí pro něj na něm často zanechají trvalé následky. Tato filosofická bohatost a různorodost dělá seriál zajímavý a přitažliý, na druhé straně může pro některé diváky být jeho sledování mentálně náročené a vyčerpvávající. Obecně je v seriálu velmi těžké najít nějakou vyváženou postavu, která by umožnila divákovi se na chvíli odpoutat od myšlenkových válek všech ostatních. Osobně proto doporučuji sledovat seriál maximálně po dvou epizodách za sebou, což divákovi poskytne dostatečný prostor všechny podněty zpracovat.
+
+Vcelku je /Mr. Robot/ dobře pojaté a zpracované dílo, které se nebojí kontroverzních témat. Dobře divákovi ukazuje jedinečnost každého člověka v jeho přístupu k životu i v jeho životním příběhu a jak v důsledku toho reaguje na extrémní situace. Seriál má také velkou zásluhu na popularizaci témat hackování a kybernetické bezpečnosti, a to se zachováním dostatečné míry autenticity pro pochopení procesu hackování jako takového. Tvůrci divákům své ideje dobře prezentují pomocí všedních i nevšedních technik a předkládají mu mnoho zajímavých myšlenkových podnětů. /Mr. Robot/ je proto seriál, na který opravdu stojí za to se podívat a který má potenciál stát se srdcovou záležitostí mnoha lidí.
+
+# #+begin_export latex
+# \printbibliography
+# #+end_export
+
+* Odkazy
+ESMAIL, Sam. (tvůrce). /Mr. Robot/. Seriál. Anonymous Content, 2015.
+
+* Struktura :noexport:
+** Informační část
+- info o seriálu (studio, autoři, obsazení)
+- stručné shrnutí příběhu a zasazení do širšího kulturního a společenského kontextu
+** Kritická část
+- ohodnocení zpracování hackování 
+  - hackování s každou další sérií ubývá, seriál se vydává jiným směrem
+- přístup ke storytellingu
+  - příběh je vyprávěn velmi unikátním způsobem, který jednoduše divákovi zamotá hlavu 
+- přínos pro diváka
+  - velkým tématem je iluze kontroly a rozsah vlivu
+  - autoři vyzdvyhují u boje proti systému jak jeho malichernost, tak i jeho nezanedbatelný význam.
+  - ukazují mocenskou hru mezi nejmocnějšími, kteří "si bez povolení hrajou na bohy"
+  - vyzdvihují kontrast mezi mocnými a "běžnými smrtelníky"
+- přínos pro obor
+  - informatika? popularizace hackování
+  
+* Footnotes
+
+[fn:1] /=eps1.0_hellofriend=/, v české verzi /=d1.0_ahojkamarade=/.
+

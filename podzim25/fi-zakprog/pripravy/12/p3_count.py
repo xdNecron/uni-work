@@ -21,8 +21,30 @@ from ib111 import week_12  # noqa
 #  • pro ‹num=1234› a ‹seq=0› je výsledkem součet všech číslic,
 #    totiž 10.
 
+def get_digits(num: int) -> list[int]:
+    digits: list[int] = []
+
+    while num > 0:
+        digits.append(num % 10)
+        num //= 10
+
+    digits.reverse()
+    return digits
+
+
 def count_seq(num: int, seq: int) -> int:
-    pass
+    res = 0
+    digits = get_digits(num)
+    num_len = len(digits)
+
+    for i, digit in enumerate(digits):
+        res += digit
+        for j in range(i, i + seq + 1):
+            if digit != digits[j % num_len]:
+                res -= digit
+                break
+
+    return res
 
 
 def main() -> None:

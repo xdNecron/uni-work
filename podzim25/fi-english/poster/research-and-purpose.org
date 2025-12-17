@@ -1,0 +1,19 @@
+#+title: Research Focus + Why it matters
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default.org
+#+options: toc:nil
+
+* Research Focus
+** Education Research
+The lab researches innovative methods for learning cybersecuritt skills, for example through gamified exercises. Data from learners is analyzed and used for further development.
+
+** Interactive Learning Environments
+The lab develops realistic learning environemtns where student can learn cybersecurity through simulations and practical exercises.
+
+** Simulation and Emulation Enviorments
+The lab researches and develops environments which simulate and emulate complex cyber systems, networks and applications. Using artificial intelligence, the team is trying to create realistic scenarios, including mimicking human behavior.
+
+** Cybersecurity Operations
+The lab researches ways to improve techologies and skills of incident response teams. Their current focus is to create an autonomous threat-identifying system.
+
+* Why it matters
+The topic of cybersecurity is now more important than ever. With the increasing number of new technologies and the lack of cybersecurity personnel, we must look for ways to attract new students to the field. Creating new, more fun and interactive ways of learning is crucial in attracting new people to cybersecurity.

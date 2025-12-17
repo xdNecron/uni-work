@@ -28,8 +28,19 @@ def leaf(value: int) -> Tree:
 # popsaného stromu a vrátí výsledek vyhodnocení výrazu, který
 # tento strom reprezentuje.
 
-def evaluate(tree) -> int:
-    pass
+def evaluate(tree: Tree) -> int:
+    if isinstance(tree.value, int):
+        return tree.value
+
+    assert tree.left is not None and tree.right is not None  # redundant? no
+
+    left = evaluate(tree.left)
+    right = evaluate(tree.right)
+
+    if tree.value == "*":
+        return left * right
+    else:
+        return left + right
 
 
 def main() -> None:

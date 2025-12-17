@@ -14,8 +14,18 @@ from ib111 import week_12  # noqa
 
 
 def filter_out_odd(list_of_lists: list[list[int]]) -> list[list[int]]:
-    pass
+    res: list[list[int]] = []
 
+    for subl in list_of_lists:
+        copy = []
+        for elem in subl:
+            if elem % 2 == 0:
+                copy.append(elem)
+
+        if copy != []:
+            res.append(copy)
+
+    return res
 
 # Dále napište čistou funkci ‹without_middle_occurrence›, která
 # dostane jako parametr seznam čísel ‹values› a hledané číslo
@@ -27,7 +37,28 @@ def filter_out_odd(list_of_lists: list[list[int]]) -> list[list[int]]:
 
 
 def without_middle_occurrence(values: list[int], value: int) -> list[int]:
-    pass
+    res: list[int] = []
+    occs: int = 0
+
+    for elem in values:
+        if elem == value:
+            occs += 1
+
+    if occs == 0:
+        return values
+
+    middle = occs // 2 - 1 if occs % 2 == 0 else occs // 2
+    current = 0
+
+    for elem in values:
+        if elem == value:
+            if current != middle:
+                res.append(elem)
+            current += 1
+        else:
+            res.append(elem)
+
+    return res
 
 
 def main() -> None:

@@ -110,10 +110,38 @@ class Picture:
 # «Nápověda:» Využijte backtracking. Zkuste začít implementací pro situace,
 # kdy je ‹prefix› prázdný, a tuto implementaci pak rozšiřte.
 
+
+def validate(clue: Clue, row: list[Pixel]) -> bool:
+    found: Clue = []
+    count = 0
+
+    for p in row:
+        if p == 0 and count > 0:
+            found.append(count)
+            count = 0
+        elif p == 1:
+            count += 1
+
+    if count > 0:
+        found.append(count)
+
+    return found == clue
+
+
+# GEMINI, CHECK HERE
+# - create a ‹line› from ‹prefix›, fill rests with ‹UNKNOWN›
+# - on each pos[i] == UNKNOWN, create 2 branches, one with 0 and other with 1
+# - check whether 'clue' conditions are already broken
+# - if yes, backtrack.
+# - if UNKNOWN not in line, return line
+
 def gen_lines_with_prefix(clue: Clue, size: int,
                           prefix: list[Pixel]) -> list[list[Pixel]]:
     pass
 
+
+def gen_lines_rec():
+    pass
 
 # Dále implementujte čistou funkci ‹solve›, která najde řešení malované
 # křížovky se zadanou legendou. Pokud žádné řešení neexistuje, vrátí ‹None›.

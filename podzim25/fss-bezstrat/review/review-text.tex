@@ -1,0 +1,78 @@
+% Created 2025-12-13 Sat 15:57
+% Intended LaTeX compiler: pdflatex
+\documentclass[letter]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[linewidth=1pt]{mdframed}
+\usepackage{minted}
+\usepackage{lmodern} % Ensures we have the right font
+\usepackage[main=czech, english]{babel}
+\usepackage{csquotes}
+\definecolor{bblue}{HTML}{0645AD}
+\usepackage{titling}
+\setlength{\droptitle}{-6em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+\usepackage[stretch=10]{microtype}
+\usepackage{hyphenat}
+\usepackage{ragged2e}
+\usepackage{subfig} % Subfigures (not needed in Org I think)
+\usepackage{hyperref} % Links
+\usepackage{listings} % Code highlighting
+\usepackage[top=1in, bottom=1.25in, left=1.55in, right=1.55in]{geometry}
+\renewcommand{\baselinestretch}{1.15}
+\usepackage[explicit]{titlesec}
+\pretitle{\begin{center}\fontsize{20pt}{20pt}\selectfont}
+\posttitle{\par\end{center}}
+\preauthor{\begin{center}\vspace{-6bp}\fontsize{14pt}{14pt}\selectfont}
+\postauthor{\par\end{center}\vspace{-25bp}}
+\predate{\begin{center}\fontsize{12pt}{12pt}\selectfont}
+\postdate{\par\end{center}\vspace{0em}}
+\titlespacing\section{0pt}{5pt}{5pt} % left margin, space before section header, space after section header
+\titlespacing\subsection{0pt}{5pt}{-2pt} % left margin, space before subsection header, space after subsection header
+\titlespacing\subsubsection{0pt}{5pt}{-2pt} % left margin, space before subsection header, space after subsection header
+\usepackage{enumitem}
+\setlist{itemsep=-2pt} % or \setlist{noitemsep} to leave space around whole list
+\newcommand{\inF}{\mathcal{F}}
+\author{Adam El-Dunia}
+\date{\today}
+\title{Recenze na seriál \emph{Mr. Robot}}
+\hypersetup{
+ pdfauthor={Adam El-Dunia},
+ pdftitle={Recenze na seriál \emph{Mr. Robot}},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.34)}, 
+ pdflang={English}}
+\usepackage[style=iso-authoryear,currentlang,backend=bibtex]{biblatex}
+\addbibresource{bibliography.bib}
+\begin{document}
+
+\maketitle
+\emph{Mr. Robot} \autocite{mrrobot} je seriál o čtyřech sériích od amerického režiséra Sama Esmaila z let 2015-2019. Příběh se odehrává v současné Americe a sleduje mladého bezpečnostního technika Elliota Aldersona (hraje Rami Malek) žijícího dvojí život – když zrovna nepracuje, tráví svůj čas hackováním ostatních. Po incidentu v Elliotově firmě se Elliot setkává s tajemnou postavou Pana Robota (hraje Christian Slater), který mu představí své hnutí \emph{fsociety} a jeho ničivý cíl – hacknout E-Corp, největší konglomerát na světě, zlikvidovat jejich veškeré finanční záznamy a tak se zbavit všech dluhů. Jelikož Elliot pracuje ve firmě, která E-Corpu poskytuje zabezpečení, je klíčovou součástí celého plánu. Nabídka v Elliotovi vyvolá vnitřní konflikt, který následně uvede do chodu řadu nepředvídatelných událostí, do které vtáhne i spoustu dalších mocných hráčů.
+
+Tématika hackování je tvůrci zpracována velmi dobře. V seriálu nenajdeme žádné přehnané vizuály či masivní hologramy; většinu času vidíme hackera za klávesnicí, který píše příkazy do terminálu. Většina nástrojů, které hackeři v seriálu používají, je autentická. Nástroje fiktivní jsou pak zjednodušením dalších nástrojů či celých nástrojových sad a některé hackovací procesy (např. mapování cíle či programování malwaru) nejsou v seriálu tolik obsaženy. Hackování tak sice ztrácí na autentičnosti, ale tvůrci tak dělají celé téma dostupnější širokému publiku, pro které by jinak byla úplná autentičnost přehlcující a nudná. Bohužel s postupným vývojem seriálu hackování ubývá a ve třetí sérii se stává spíše doplňujícím tématem a tvůrci se více zaměřují na vztahy a konflikty mezi jednotlivými subjekty. Avšak i přes změnu tématu seriál na kvalitě nijak neztrácí a kvalita storytellingu zůstává vysoká.
+
+Způsoby storytellingu, které tvůrci v průběhu seriálu využívají, drží diváka v nejistotě, napětí a zmatku. V první sérii směřuje celý příběh směrem k velkému hacku, jinak je však velmi chaotický. V každé epizodě se divák dozvídá nové informace, které ho dostanou do rozpaků, podobně jako Pan Robot rozhodil Elliota pozvánkou do \emph{fsociety}. Tento způsob vyprávění je pro diváka těžko srozumitelný, ale dobře tak promítá na diváka Elliotovy prožitky. Mezi nejčastější nástroje tvůrců patří retrospektivy a odbočky do Elliotovy představivosti. Těmito odbočkami dávají tvůrci divákovi možnost nahlédnout do Elliotova vnitřního světa a poznat jeho postavu více do hloubky. Některé odbočky působí vyloženě jako výplň, v jiných je však důmyslně naznačen budoucí vývoj příběhu. Retrospektivami se pak odhalují úryvky z Elliotovy minulosti, které jsou klíčové pro pochopení vztahů mezi postavami.
+
+Divák pak v příběhu hraje roli Elliotova smyšleného kamaráda, což naznačuje i volba jména pilotní epizody\footnote{\emph{\texttt{eps1.0\_hellofriend}}, v české verzi \emph{\texttt{d1.0\_ahojkamarade}}.}. Tvůrci si tak vytváří dokonalý kontext pro monology a tvoří dojem, že divák je neoddělitelnou součástí celého příběhu. Zasazení diváka do příběhu spolu s volbou metod storytellingu dává seriálu originální formu a dokazuje, že se autoři nebojí experimentovat a dělat věci po svém.
+
+Otázky společenské a filosofické, kterými se seriál zabývá poskytují divákovi mnoho zajímavých a kontroverzních podnětů. Filosofie většiny postav vystupujících v seriálu je vystavěna na antisystémovém a antikorporátním postoji a divákovi jsou tak přirozeně předkládány otázky s tím spojené. Časté jsou zejména úvahy o morálce a spravedlnosti. Oproti této anarchistické ideologii staví kapitalistickou filosofii oligarchů a politiků, kteří si slovy Elliota ``bez povolení hrají na bohy''. Mezi hlavní filosofické motivy celého seriálu pak patří kontrast mezi mocnými hráči a „běžnými smrtelníky", kteří se mocné snaží dovést ke spravedlnosti svými vlastními metodami.
+
+Elliot se pak snaží v této ideové vřavě zorientovat a najít balanc, což se mu ne vždy daří. Na svojí cestě potká mnoho pozoruhodných lidí, každého se svým unikátním (a často extrémním až zvráceným) pohledem na svět. A naneštěstí pro něj na něm často zanechají trvalé následky. Tato filosofická bohatost a různorodost dělá seriál zajímavý a přitažliý, na druhé straně může pro některé diváky být jeho sledování mentálně náročené a vyčerpvávající. Obecně je v seriálu velmi těžké najít nějakou vyváženou postavu, která by umožnila divákovi se na chvíli odpoutat od myšlenkových válek všech ostatních. Osobně proto doporučuji sledovat seriál maximálně po dvou epizodách za sebou, což divákovi poskytne dostatečný prostor všechny podněty zpracovat.
+
+Vcelku je \emph{Mr. Robot} dobře pojaté a zpracované dílo, které se nebojí kontroverzních témat. Dobře divákovi ukazuje jedinečnost každého člověka v jeho přístupu k životu i v jeho životním příběhu a jak v důsledku toho reaguje na extrémní situace. Seriál má také velkou zásluhu na popularizaci témat hackování a kybernetické bezpečnosti, a to se zachováním dostatečné míry autenticity pro pochopení procesu hackování jako takového. Tvůrci divákům své ideje dobře prezentují pomocí všedních i nevšedních technik a předkládají mu mnoho zajímavých myšlenkových podnětů. \emph{Mr. Robot} je proto seriál, na který opravdu stojí za to se podívat a který má potenciál stát se srdcovou záležitostí mnoha lidí.
+\section*{Odkazy}
+\label{sec:orgcf0c761}
+ESMAIL, Sam. (tvůrce). \emph{Mr. Robot}. Seriál. Anonymous Content, 2015.
+\end{document}

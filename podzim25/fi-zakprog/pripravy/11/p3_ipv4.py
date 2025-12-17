@@ -12,9 +12,45 @@ from ib111 import week_11  # noqa
 # (včetně) oddělenými tečkou (pro jednoduchost v této úloze
 # připouštíme pouze kanonický tvar IPv4 adres).
 
-def ipv4_validate(address):
-    pass
+def ipv4_validate(address: str) -> bool:
+    parts: list[str] = address.split(".")
 
+    if len(parts) != 4:
+        return False
+
+    for num in parts:
+        if not num.isdecimal():
+            return False
+
+        n = to_int(num)
+        if n < 0 or n > 255:
+            return False
+
+    return True
+
+
+def to_int(string: str) -> int:
+    map: dict[str, int] = {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+    }
+
+    exp: int = len(string) - 1
+    res: int = 0
+
+    for char in string:
+        res += map[char] * 10**exp
+        exp -= 1
+
+    return res
 
 # Dále napište čistou funkci, která vypočte číselnou hodnotu dané
 # adresy.  Konverze IPv4 adresy na její číselnou hodnotu je podobná
@@ -24,8 +60,16 @@ def ipv4_validate(address):
 # 3 221 225 984⟧. Můžete počítat s tím, že vstupem bude vždy validní
 # IPv4 adresa ve výše popsaném kanonickém tvaru.
 
-def ipv4_value(address):
-    pass
+
+def ipv4_value(address: str) -> int:
+    res: int = 0
+    exp: int = 3
+
+    for num in address.split("."):
+        res += to_int(num) * 256**exp
+        exp -= 1
+
+    return res
 
 
 def main() -> None:

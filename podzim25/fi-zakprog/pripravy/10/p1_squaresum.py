@@ -1,4 +1,5 @@
 from ib111 import week_10  # noqa
+from math import isqrt
 
 
 # Napište predikát, který rozhodne, zda lze dané číslo ‹num› napsat
@@ -7,7 +8,21 @@ from ib111 import week_10  # noqa
 # zapsat jako součet ‹count› druhých mocnin různých kladných čísel?
 
 def is_sum_of_squares(num: int, count: int) -> bool:
-    pass
+    return check_sum(1, num, count)
+
+
+def check_sum(start: int, num: int, count: int) -> bool:
+    if num == 0 and count == 0:
+        return True
+
+    if num < 0 or count <= 0:
+        return False
+
+    for n in range(start, isqrt(num) + 1):
+        if check_sum(n + 1, num - n**2, count - 1):
+            return True
+
+    return False
 
 
 def main() -> None:

@@ -9,7 +9,26 @@ from ib111 import week_08  # noqa
 # Dobré řešení úlohy je logaritmické časové složitosti.
 
 def count_in_sorted(records: 'CountingList', value: int) -> int:
-    pass
+    low1, high1 = 0, records.size()
+    low2, high2 = 0, records.size()
+
+    while low1 < high1:
+        mid = (low1 + high1) // 2
+
+        if records.get(mid) < value:
+            low1 = mid + 1
+        else:
+            high1 = mid
+
+    while low2 < high2:
+        mid = (low2 + high2) // 2
+
+        if records.get(mid) > value:
+            high2 = mid
+        else:
+            low2 = mid + 1
+
+    return low2 - low1
 
 
 def main() -> None:

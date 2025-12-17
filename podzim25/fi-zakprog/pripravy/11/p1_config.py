@@ -38,7 +38,15 @@ Config = dict[str, dict[str, str]]
 
 
 def write_config(filename: str, config: Config) -> None:
-    pass
+    with open(filename, "w") as f:
+        for section in sorted(config.keys()):
+            if config[section] == {}:  # cleaner
+                continue
+
+            f.write("[" + section + "]\n")
+
+            for key in sorted(config[section].keys()):
+                f.write(key + " = " + "\"" + config[section][key] + "\"\n")
 
 
 def main() -> None:

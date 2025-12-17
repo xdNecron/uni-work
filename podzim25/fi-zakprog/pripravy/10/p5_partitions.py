@@ -25,7 +25,34 @@ Partitions = list[list[list[int]]]
 
 
 def partitions(nums: NumSet) -> Partitions:
-    pass
+    res: Partitions = []
+    make_partitions(nums, [], res)
+    return res
+
+
+def make_partitions(nums: NumSet, made: list[list[int]],
+                    res: Partitions) -> None:
+
+    if len(nums) == 0:
+        to_add = [[i for i in subset] for subset in made]
+        res.append(to_add)
+        return
+
+    current = nums[-1]
+    new_nums = nums.copy()
+    new_nums.pop()
+
+    if len(made) > 0:
+        for subset in made:
+            subset.append(current)
+            make_partitions(new_nums, made, res)
+            subset.pop()
+
+    made.append([current])
+    make_partitions(new_nums, made, res)
+    made.pop()
+
+    return
 
 
 def main() -> None:

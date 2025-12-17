@@ -18,27 +18,7 @@ from ib111 import week_06  # noqa
 
 def is_creatable(owned_substances: set[str],
                  rules: dict[str, set[str]], wanted: str) -> bool:
-
-    missing: list[str] = [wanted]
-    added: set[str] = set()
-
-    while len(missing) > 0:
-        current: str = missing.pop()
-
-        if current not in owned_substances and current not in rules:
-            return False
-
-        recipe: set[str] = rules.get(current, set())
-
-        for i in recipe:
-            if i not in owned_substances:
-                if i not in added:
-                    missing.append(i)
-                    added.add(i)
-                if i not in rules:
-                    return False
-
-    return True
+    created: dict[str, set[str]] = {}
 
 
 def main() -> None:

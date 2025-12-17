@@ -38,8 +38,15 @@ class TupleTree:
 # Očekávaná složitost řešení je lineární vůči součtu počtu uzlů
 # v obou stromech.
 
-def treezip(it, st):
-    pass
+def treezip(it: IntTree | None, st: StrTree | None) -> TupleTree | None:
+    if it is None or st is None:
+        return None
+
+    res = TupleTree((it.value, st.value))
+    res.left = treezip(it.left, st.left)
+    res.right = treezip(it.right, st.right)
+
+    return res
 
 
 def main() -> None:

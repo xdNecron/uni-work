@@ -1,0 +1,40 @@
+#+title: R&D: Speaker Notes
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default.org
+#+options: toc:nil
+
+* Intro
+The overall R&D focus is on _enchancing education quality and learning experience_, but they also work on improving tools for incident response teams.
+
+* Cybersecurity Education Research
+Research focused on innovative methods for learning cyber skills, f.e. gamified hands-on exercises.
+
+Utilization of the newest technologies for educational data mining and learning analytics.
+
+Essentially, researchers analyze a lot of data about learners' interactons with the system, process them, and use them to enhance students' experience.
+
+Enhancements include automated feedback and adaptive assignments.
+
+Three researches even won the _Best Paper Award_ for a paper about preventing cheating in such experiences.
+
+* Simulation and Emulation Environments
+Environments to simulate and emulate complex cyber systems, networks, and applications.
+
+Used in interactive learning environments.
+
+Exploring the use of AI in simulating machines, but even human users.
+
+Focus is also on automation of sophisticated network attacks and on large-scale simulations and evaluations.
+
+* Interactive Learning Environments
+R&D of environments for learnign technical and operational cyber skills.
+
+Environments are built on top of the labs' emulation environments and use them to create a realistic scenario.
+
+Achievements in this area are INJECT and KYPO (Jakub will talk about those in his part).
+
+* Cybersecurity Operations
+Research of new technologies for CSIRTs.
+
+Focus on network situational awareness and security operations management, modelling and automation.
+
+Automated cyber threat identification and attack modeling based on past and live data analysis.

@@ -5,7 +5,12 @@ from ib111 import week_08  # noqa
 # vzestupně seřazený. Existuje řešení, jehož složitost je lineární.
 
 def is_sorted(num_list: list[int]) -> bool:
-    pass
+
+    for i in range(len(num_list) - 1):
+        if num_list[i + 1] < num_list[i]:
+            return False
+
+    return True
 
 
 def main() -> None:

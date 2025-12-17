@@ -33,8 +33,24 @@ class Tree:
 # začíná. Správné řešení má složitost lineární vůči počtu uzlů
 # původního stromu.
 
+def check_tree(root: Node | None, keep: set[int]) -> Node | None:
+    if root is not None and root.value not in keep:
+        return None
+    else:
+        prune(Tree(root), keep)
+
+    return root
+
+
 def prune(tree: Tree, keep: set[int]) -> None:
-    pass
+    if tree.root is None:
+        return
+
+    tree.root.right = check_tree(tree.root.right, keep)
+    tree.root.left = check_tree(tree.root.left, keep)
+
+    if tree.root.value not in keep:
+        tree.root = None
 
 
 def main() -> None:

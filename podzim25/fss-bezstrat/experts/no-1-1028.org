@@ -1,0 +1,21 @@
+#+title: Vystoupení experta č. 1
+#+subtitle: brig. gen. Ing. Radek Haratek, M.S.
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default-cs.org
+#+options: title:nil toc:nil
+
+* Text
+#+begin_export latex
+\textbf{Přednášející:} brig. gen. Ing. Radek Haratek, M.S., velitel Informačních a kybernetických sil AČR \\
+\textbf{Datum:} 28. 10. 2025 \\
+\textbf{Téma:} reorganizace velitelství, kybernetický boj, vize do budoucna
+#+end_export
+
+Pan brig. gen. Haratek začal svůj výstup komentářem k reorganizaci, jejíž cílem bylo podle něj zahájit změnu v přístupu AČR k boji v kyberprostoru. Jelikož se v kyberprostoru odehrává čím dál více konfliktů, je potřeba disponovat potřebnými kybernetickými silami pro efektivní odražení hrozeb. Součástí reorganizace byla i změna Centra CIRT na 92. skupinu kybernetického boje a slovy pana brig. gen. se z techiků stali bojovníci (par.).
+
+Dále se pan brig. gen. zabýval problematikou kybernetického boje jako takového a jeho propojení s informačním bojem. Rozlišil operace v kyberprostoru na operace /ofenzivní/, /defenzivní/ a /psychologické/ a u každé vyzdvihl její význam pro vedení informačního boje. Zásadní charakteristikou boje v kyberprostoru obecně je jeho nepřetržitost, protože u nich nedochází k přímému střetu jako v operacích kinetického boje. Často jdou však ruku v ruce, jako např. při útoku IDF na syrskou jadernou elektrárnu. IDF nejprve získala potřebné informace přes kyberšpionáž, následně paralyzovala syrskou protivzdušnou obranu a letadly cíl zlikvidovala.
+
+Pan brig. gen. se nakonec zabýval plány do budoucna pro VeInKyS. Po úspěšném cvičení /Powerful World 2024/ je hlavním cílem velitelství rozšířit své řady o nové absolventy a přizpůsobovat se novým technologiím. Byl vyzdvižen také význam spolupráce s civilním sektorem, zejména s NÚKIB, bez které by podle pana brig. gen. nebylo možné efektivně bránit kyberprostor ČR.
+
+Vystoupení pana brig. gen. objasnilo přístup AČR k moderní problematice kybernetického boje. Je dobře, že AČR bere tuto problematiku vážně a snaží se, aby ČR byla v oblasti kybernetického boje konkurenceschopná agresivním hráčům.
+
+

@@ -1,0 +1,3 @@
+#+title: About the lab
+
+CYBERSEC lab creates, operates, analyses, and tests secure computer systems. In their interdisciplinary research, they combine technical aspects with law, policies, human factor, ethics and risk management.

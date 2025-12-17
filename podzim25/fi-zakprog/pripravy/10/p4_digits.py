@@ -7,7 +7,22 @@ from ib111 import week_10  # noqa
 # bez tohoto omezení by byla hledaná množina nekonečná).
 
 def digits(digit_sum: int, max_length: int) -> set[int]:
-    pass
+    res: set[int] = set()
+    check_digits(0, digit_sum, max_length, res)
+    return res
+
+
+def check_digits(num: int, max_sum: int, max_length: int,
+                 res: set[int]) -> None:
+    if max_length == 0 and max_sum == 0:
+        res.add(num)
+        return
+
+    if (max_length == 0 and max_sum > 0) or max_sum < 0:
+        return
+
+    for digit in range(10):
+        check_digits((num * 10) + digit, max_sum - digit, max_length - 1, res)
 
 
 def main() -> None:

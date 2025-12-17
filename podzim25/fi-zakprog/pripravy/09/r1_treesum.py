@@ -22,7 +22,14 @@ def leaf(value: int) -> Tree:
 # popsaného stromu a vrátí součet všech hodnot ve všech jeho uzlech.
 
 def sum_tree(tree) -> int:
-    pass
+    if tree is None:
+        return 0
+
+    sum_first = sum_tree(tree.first)
+    sum_second = sum_tree(tree.second)
+    sum_third = sum_tree(tree.third)
+
+    return sum_first + sum_second + sum_third + tree.value
 
 
 def main() -> None:

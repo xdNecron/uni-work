@@ -2,15 +2,51 @@ from ib111 import week_12  # noqa
 
 
 # Napište čistou funkci ‹restore_sequence›, která dostane neprázdný řetězec
-# složený pouze z číslic 0 a 1 a vrátí množinu všech možných
+# složený pouze z číslic 0 a 1 a vrátí množinu všech možných
 # řetězců, které vzniknou doplněním znaků čárky ‹','› do původního
 # řetězce tak, aby části jimi oddělené byly dvojkové zápisy čísel
-# v intervalu od ‹low› do ‹high› včetně. Hodnota ‹low› bude vždy
+# v intervalu od ‹low› do ‹high› včetně. Hodnota ‹low› bude vždy
 # alespoň 1. Rozdělení musí být takové, že žádný zápis neobsahuje
 # levostranné nuly.
 
+def from_bin(num: str) -> int:
+    res = 0
+    exp = len(num) - 1
+
+    for char in num:
+        if char == "1":
+            res += 2**exp
+        exp -= 1
+
+    return res
+
+
 def restore_sequence(digits: str, low: int, high: int) -> set[str]:
-    pass
+    if low > high:
+        return set()
+
+    res: set[str] = set()
+    restore_rec(digits, [], low, high, res)
+    return res
+
+
+def restore_rec(sequence: str, current: list[str], low: int,
+                high: int, res: set[str]) -> None:
+    if sequence == "":
+        res.add(",".join(current))
+        return
+
+    for i in range(len(sequence)):
+        prefix, suffix = "", ""
+        for j in range(i + 1):
+            prefix += sequence[j]
+        for j in range(i + 1, len(sequence)):
+            suffix += sequence[j]
+
+        if prefix[0] != "0" and low <= from_bin(prefix) <= high:
+            current.append(prefix)
+            restore_rec(suffix, current, low, high, res)
+            current.pop()
 
 
 def main() -> None:
@@ -30,6 +66,7 @@ def main() -> None:
         "1,110,10,1",
         "1,1,10,10,1",
     }
+    restore_sequence("111100100", 3, 1)
 
 
 if __name__ == '__main__':

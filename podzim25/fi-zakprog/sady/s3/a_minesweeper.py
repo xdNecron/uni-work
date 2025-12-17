@@ -74,14 +74,65 @@ class Minesweeper:
 
     def __init__(self, width: int, height: int,
                  mines: dict[Position, int]):
-        pass
+        self.mines = mines
+        self.status = [[UNKNOWN for _ in range(width)] for _ in range(height)]
+        self.score = 0
+
+    def check_bounds(self, x: int, y: int) -> bool:
+        if 0 > x or x >= len(self.status[0]):
+            return False
+        if 0 > y or y >= len(self.status):
+            return False
+        return True
+
+    def get_neighbours(self, pos: Position, spread: int) -> list[Position]:
+        res: list[Position] = []
+        x, y = pos
+
+        for i in range(-spread, spread + 1):
+            for j in range(-spread, spread + 1):
+                if (i != 0 or j != 0) and self.check_bounds(x + i, y + j):
+                    res.append((x + i, y + j))
+
+        return res
 
     # Metoda ‹uncover› provede odkrytí políčka dle popisu výše a případně
     # upraví skóre. Předpokládejte, že souřadnice jsou validní (tj. v rozsahu
     # herní plochy).
 
     def uncover(self, x: int, y: int) -> None:
-        pass
+        if self.status[y][x] != UNKNOWN:
+            return
+
+        if (x, y) in self.mines:
+            self.score -= 10
+            exploded = self.get_neighbours((x, y), self.mines[(x, y)])
+            self.status[y][x] = EXPLODED
+
+            for e_x, e_y in exploded:
+                if (e_x, e_y) in self.mines:
+                    self.uncover(e_x, e_y)
+
+                if self.status[e_y][e_x] != EXPLODED:
+                    self.status[e_y][e_x] = DESTROYED
+
+            return
+
+        self.score += 1
+        neighbours = self.get_neighbours((x, y), 1)
+        bomb_count = 0
+
+        for n in neighbours:
+            if n in self.mines:
+                bomb_count += 1
+
+        self.status[y][x] = bomb_count
+
+        if bomb_count == 0:
+            for n_x, n_y in neighbours:
+                self.uncover(n_x, n_y)
+
+        return
 
 
 def main() -> None:

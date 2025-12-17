@@ -8,7 +8,26 @@ from ib111 import week_08  # noqa
 # právě jednou.
 
 def frequency_sort(values: list[int]) -> list[int]:
-    pass
+    freqs: dict[int, int] = {}
+
+    for i in values:
+        freqs[i] = freqs.get(i, 0) + 1
+
+    s_freqs = sorted(freqs.items())
+
+    for i in range(1, len(s_freqs)):
+        c_key, c_val = s_freqs[i]
+        _, prev = s_freqs[i - 1]
+        j = i
+
+        while j > 0 and prev < c_val:
+            s_freqs[j] = s_freqs[j - 1]
+            j -= 1
+            _, prev = s_freqs[j - 1]
+
+        s_freqs[j] = (c_key, c_val)
+
+    return [a for a, _ in s_freqs]
 
 
 def main() -> None:

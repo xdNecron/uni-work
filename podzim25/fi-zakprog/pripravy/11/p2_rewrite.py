@@ -10,7 +10,34 @@ from ib111 import week_11  # noqa
 
 def is_creatable(wanted: str, initial: str,
                  rules: dict[str, list[str]]) -> bool:
-    pass
+    if len(wanted) != len(initial):
+        return False
+
+    if initial == wanted:
+        return True
+
+    stack: list[str] = [initial]
+    checked: set[str] = set()
+
+    while len(stack) > 0:
+        current = [ch for ch in stack.pop()]
+
+        for i, char in enumerate(current):
+            if char in rules:
+                for opt in rules[char]:
+                    current[i] = opt
+                    joined = ''.join(current)
+                    current[i] = char
+
+                    if joined == wanted:
+                        return True
+
+                    if joined not in checked:
+                        stack.append(joined)
+
+                    checked.add(joined)
+
+    return False
 
 
 def main() -> None:
@@ -38,6 +65,8 @@ def main() -> None:
                          "c": ["d"],
                          "d": ["f"],
                          "e": ["f"]})
+    assert is_creatable("bcc", "aab", {'a': ['b', 'c'], 'b': ['c', 'd'],
+                                       'c': ['d', 'e'], 'd': ['e', 'f']})
 
 
 if __name__ == '__main__':

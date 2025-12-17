@@ -15,7 +15,31 @@ from ib111 import week_10  # noqa
 
 
 def subseq(seq: list[int]) -> list[list[int]]:
-    pass
+    res: list[list[int]] = []
+    subseq_rec(seq, 0, [], res)
+    return res
+
+
+def subseq_rec(seq: list[int], index: int, subs: list[int],
+               res: list[list[int]]) -> bool:
+    if len(subs) > 1 and subs[-2] > subs[-1]:
+        return False
+
+    if len(subs) == len(seq) - 1:
+        res.append(subs.copy())
+        return True
+
+    res.append(subs.copy())
+
+    for i in range(index, len(seq)):
+        subs.append(seq[i])
+
+        if not subseq_rec(seq, index + 1, subs, res):
+            res.pop()
+
+        subs.pop()
+
+    return True
 
 
 def main() -> None:

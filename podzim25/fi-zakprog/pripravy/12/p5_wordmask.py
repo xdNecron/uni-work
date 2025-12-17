@@ -27,7 +27,34 @@ from ib111 import week_12  # noqa
 # ‹['abxbaxa', 'abybaxa', 'abxbaya', 'abybaya']›.
 
 def wordmask(word: str, mask: str, alternatives: list[str]) -> list[str]:
-    pass
+    res: list[str] = []
+    ids: list[int] = []
+    split: list[str] = []
+
+    for i in range(len(word)):
+        if mask[i % len(mask)] == "?":
+            ids.append(i)
+        split.append(word[i])
+
+    wordmask_rec(split, ids, alternatives, res)
+    return res
+
+
+def wordmask_rec(word: list[str], ids: list[int], chars: list[str],
+                 res: list[str]) -> None:
+    if len(ids) == 0:
+        res.append("".join(word))
+        return
+
+    current = ids.pop()
+    old = word[current]
+
+    for alt in chars:
+        word[current] = alt
+        wordmask_rec(word, ids, chars, res)
+
+    word[current] = old
+    ids.append(current)
 
 
 def main() -> None:

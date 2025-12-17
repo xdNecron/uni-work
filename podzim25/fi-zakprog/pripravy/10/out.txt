@@ -1,0 +1,11 @@
+0
+0
+0
+Traceback (most recent call last):
+  File "/home/adamdgaf/Documents/uni-work/podzim25/fi-zakprog/pripravy/10/p6_circle.py", line 67, in <module>
+    main()
+    ~~~~^^
+  File "/home/adamdgaf/Documents/uni-work/podzim25/fi-zakprog/pripravy/10/p6_circle.py", line 57, in main
+    assert hex_circle({0xabcd, 0xdef, 0xfa}) == 3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,22 @@
+#+title: Vystoupení experta č. 2
+#+subtitle: Ing. Jakub Veselý
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default-cs.org
+#+options: title:nil toc:nil
+
+* Text
+#+begin_export latex
+\textbf{Přednášející:} Ing. Jakub Veselý, veoudcí \textit{GovCERT} Národního úřadu pro kybernetickou a informační bezpečnost \\
+\textbf{Datum:} 18. 11. 2025 \\
+\textbf{Téma:} náplň práce \textit{GovCERTu} a jeho organizační struktura, aktuální trendy kyberútoků, nástroje \textit{GovCERTu}
+#+end_export
+
+Pan inženýr nejrpve popsal strukturu /GovCERTu/. Tvoří jej 50 stálých zaměstnatnců, spolu s nimi pak v týmu pracují stážisté. Uvedl, že /GovCERT/ samotný stáže nevypisuje, ale nechává dveře otevřené zájemcům a jejich vlastním nápadům. Hlavními body práce týmu jsou reakce na incidenty, penetrační testování a digitální forezní analýza. Tyto služby /GovCERT/ poskytuje vládním organizacím a organizacím patřících do kritické infrastruktury ČR.
+
+Dále se pan inženýr zabýval aktuálními trendy kyberútoků v ČR. Až 1/6 všech útoků tvoří ransomwarové útoky, nejčastěji útoky ransomwaru /LockBit/. Kvůli rostoucímu počtu ransomware-as-a-service organizací se tato čísla budou pravděpodobně dále zvyšovat. Uvedl také problematiku phishingových útoků a jejich zvyšující se komplexity, čemuž podle něj přispívají také nástroje AI.
+
+Jako příklad operace státního aktéra v ČR pak pan inženýr představil špinoážní operaci ruské /APT-29/ (známé též jako /Cozy Bear/), která byla zahájena právě phishigovou kampaní. V reakci na útok byly všechny nakažené stroje oběti izolovány a malware odstraněn.
+
+Nakonec pan inženýr představil nástroje a metody, které /GovCERT/ používá. Připravil si také demonstrační videa, ve kterých ukázal metodu brute-force na prolomení hesla. Referoval také o možnostech překonání zabezpečení při čtení dat na systému /Windows/.
+
+Přednáška pana inženýra byla zaměřena zejména na technickou část kybernetické bezpečnosti. Přiblížla, jak se s hrozbami nakládá na technické úrovni a představila studentům roli /GovCERTu/.
+

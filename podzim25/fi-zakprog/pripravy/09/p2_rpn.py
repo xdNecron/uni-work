@@ -30,8 +30,18 @@ def leaf(value: str) -> Tree:
 # notaci. Každý prvek bude odpovídat právě jednomu uzlu vstupního
 # stromu.
 
-def to_rpn(tree) -> list[str]:
-    pass
+def to_rpn(tree: Tree | None) -> list[str]:
+    if tree is None:
+        return []
+
+    if tree.left is None and tree.right is None:
+        return [tree.value]
+
+    result = to_rpn(tree.left)
+    result.extend(to_rpn(tree.right))
+    result.append(tree.value)
+
+    return result
 
 
 def main() -> None:

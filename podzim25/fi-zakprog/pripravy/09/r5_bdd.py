@@ -66,7 +66,10 @@ class BDD:
 # ‹False›) nebo ‹"1"› (výsledek je ‹True›).
 
 def evaluate_bdd(bdd, true_vars: set[str]) -> bool:
-    pass
+    if bdd.left is None and bdd.right is None:
+        return bdd.val in true_vars
+
+    
 
 
 def main() -> None:

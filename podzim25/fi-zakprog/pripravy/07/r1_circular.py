@@ -46,18 +46,41 @@ class CircularList:
 
     def __init__(self) -> None:
         self.head = None
+        self.tail = self.head
 
     def insert(self, value: int) -> None:
-        pass
+        node = Node(value)
+
+        if self.head is None:
+            self.tail = node
+
+        node.next = self.head
+        self.head = node
+        self.tail.next = node
 
     def last(self) -> Node | None:
-        pass
+        return self.tail
 
     def split_by_value(self, value: int) -> 'CircularList':
-        pass
+        new: 'CircularList' = CircularList()
+        current: Node = self.head
+
+        while current.value != value:
+            current = current.next
+
+        if current.next is self.head:
+            new.head = None
+        else:
+            new.head = current.next
+
+        self.tail.next = new.head
+        self.tail = current
+        self.tail.next = self.head
+
+        return new
 
     def split_by_node(self, node: Node) -> 'CircularList':
-        pass
+        return self.split_by_value(node.value)
 
 
 def main() -> None:

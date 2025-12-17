@@ -20,8 +20,47 @@ class LinkedList:
 # uzly, pouze přepojuje ukazatele ‹next› stávajících uzlů z obou
 # seznamů. Seznamy lze spojit v lineárním čase.
 
+def ll_append_node(node: 'Node | None', llist: LinkedList,
+                   tail: 'Node | None') -> tuple['Node | None', 'Node | None']:
+    assert node is not None
+
+    old = node
+    node = node.next
+
+    if llist.head is None:
+        old.next = llist.head
+        llist.head = old
+        tail = llist.head
+    else:
+        assert tail is not None
+        tail.next = old
+        tail = old
+
+    return (node, tail)
+
+
 def merge(left: LinkedList, right: LinkedList) -> LinkedList:
-    pass
+    res: LinkedList = LinkedList()
+    tail: 'Node | None' = res.head
+
+    l_current = left.head
+    r_current = right.head
+
+    while l_current is not None:
+        if r_current is None:
+            l_current, tail = ll_append_node(l_current, res, tail)
+        else:
+            comp = l_current.compare(r_current)
+
+            if comp >= 0:
+                r_current, tail = ll_append_node(r_current, res, tail)
+            if comp <= 0:
+                l_current, tail = ll_append_node(l_current, res, tail)
+
+    while r_current is not None:
+        r_current, tail = ll_append_node(r_current, res, tail)
+
+    return res
 
 
 def main() -> None:
@@ -61,6 +100,7 @@ class Node:
 
     def __init__(self, init_val: int) -> None:
         self.__value = init_val
+        self.value = init_val
         self.next: Node | None = None
 
     def compare(self, other: 'Node') -> int:

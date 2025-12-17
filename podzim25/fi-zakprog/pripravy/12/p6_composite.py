@@ -1,5 +1,5 @@
 from ib111 import week_12  # noqa
-
+from math import isqrt
 
 # Napište čistou funkci ‹highly_composite›, která dostane na vstupu
 # množinu přirozených čísel a vrátí množinu těch z nich, která jsou
@@ -8,8 +8,56 @@ from ib111 import week_12  # noqa
 # které v zadané množině nejsou), než libovolné menší číslo ze
 # zadané množiny.
 
+
+def is_prime(num: int) -> bool:
+    if num <= 1:
+        return False
+    if num > 2 and num % 2 == 0:
+        return False
+    if num == 3:
+        return True
+
+    for i in range(3, isqrt(num) + 1, 2):
+        if num % i == 0:
+            return False
+
+    return True
+
+
+def next_prime(num: int) -> int:
+    i = num + 1
+    while not is_prime(i):
+        i += 1
+    return i
+
+
+def div_count(num: int) -> int:
+    res = 1
+    prime = 2
+
+    while num > 1:
+        count = 0
+        while num % prime == 0:
+            count += 1
+            num //= prime
+        prime = next_prime(prime)
+        res *= count + 1 if count > 0 else 1
+
+    return res
+
+
 def highly_composite(numbers: set[int]) -> set[int]:
-    pass
+    composite: set[int] = set()
+    s_nums: list[int] = sorted(numbers)
+    _max = 0
+
+    for i in s_nums:
+        current = div_count(i)
+        if current > _max:
+            composite.add(i)
+            _max = current
+
+    return composite
 
 
 def main() -> None:

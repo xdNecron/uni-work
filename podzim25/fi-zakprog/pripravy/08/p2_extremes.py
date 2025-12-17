@@ -12,7 +12,35 @@ Maxima = list[int]
 
 
 def local_extremes(values: list[int]) -> tuple[Minima, Maxima]:
-    pass
+
+    mins: Minima = []
+    maxes: Maxima = []
+
+    for i in range(len(values)):
+        a = values[i - 1] if i > 0 else None
+        b = values[i]
+        c = values[i + 1] if i < len(values) - 1 else None
+
+        if a is None and c is None:
+            mins.append(i)
+            maxes.append(i)
+        elif a is None and c is not None:
+            if b > c:
+                maxes.append(i)
+            elif c > b:
+                mins.append(i)
+        elif a is not None and c is None:
+            if b > a:
+                maxes.append(i)
+            elif a > b:
+                mins.append(i)
+        elif a is not None and c is not None:  # explicitly for this mypy guy
+            if a < b > c:
+                maxes.append(i)
+            elif a > b < c:
+                mins.append(i)
+
+    return (mins, maxes)
 
 
 def main() -> None:

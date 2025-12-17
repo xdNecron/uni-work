@@ -15,8 +15,16 @@ class Tree:
 # uložen celkový počet jeho potomků (tedy včetně nepřímých).
 # Správné řešení má složitost lineární vůči počtu uzlů stromu.
 
-def count_children(tree) -> None:
-    pass
+def count_children(tree: Tree) -> None:
+    if tree.children == []:
+        tree.value = 0
+        return
+
+    tree.value = len(tree.children)
+
+    for child in tree.children:
+        count_children(child)
+        tree.value += child.value if child.value is not None else 0
 
 
 def main() -> None:

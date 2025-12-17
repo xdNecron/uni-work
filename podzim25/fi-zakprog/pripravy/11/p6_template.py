@@ -10,7 +10,36 @@ from ib111 import week_11  # noqa
 # znaků. Například vzor ‹a[bc]d› reprezentuje řetězce ‹abd› a ‹acd›.
 
 def resolve_template(template: str) -> set[str]:
-    pass
+    resolved: set[str] = set()
+    resolve_template_rec(template, resolved)
+    return resolved
+
+
+def resolve_template_rec(template: str, resolved: set[str]) -> None:
+    if template.split("]")[0] == template:
+        resolved.add(template)
+        return
+
+    opts: list[str] = []
+    before, after = "", ""
+    inside, complete = False, False
+
+    for char in template:
+        if not complete:
+            if char == "[":
+                inside = True
+            elif char == "]":
+                inside = False
+                complete = True
+            elif inside:
+                opts.append(char)
+            else:
+                before += char
+        else:
+            after += char
+
+    for opt in opts:
+        resolve_template_rec(before + opt + after, resolved)
 
 
 def main() -> None:

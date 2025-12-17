@@ -18,7 +18,23 @@ class Tree:
 # závorek.
 
 def build_tree(brackets: str) -> Tree:
-    pass
+    root: Tree = Tree()
+    parents: list[Tree] = [root]
+    i = 1
+
+    while len(parents) > 0:
+        current: str = brackets[i]
+
+        if current == ")":
+            parents.pop()
+        else:
+            new: Tree = Tree()
+            parents[-1].children.append(new)
+            parents.append(new)
+
+        i += 1
+
+    return root
 
 
 def main() -> None:

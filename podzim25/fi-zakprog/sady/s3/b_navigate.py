@@ -26,7 +26,44 @@ Plan = dict[Position, Tile]
 
 def navigate(plan: Plan, start: Position, goal: Position) \
         -> list[Position] | None:
-    pass
+    path: list[Position] = []
+    try_path(plan, start, goal, path, set())
+    return path if len(path) > 0 else None
+
+
+def try_path(plan: Plan, current: Position, goal: Position,
+             path: list[Position], visited: set[Position]) -> bool:
+    if current == goal:
+        path.append(current)
+        return True
+
+    if current in visited:
+        return False
+
+    visited.add(current)
+    path.append(current)
+
+    for direction in plan[current]:
+        next_tile = get_next_tile(current, direction)
+        if try_path(plan, next_tile, goal, path, visited):
+            return True
+
+    # all directions are wrong
+    path.pop()
+    return False
+
+
+def get_next_tile(position: Position, direction: int) -> Position:
+    x, y = position
+
+    if direction == NORTH:
+        return (x, y - 1)
+    if direction == SOUTH:
+        return (x, y + 1)
+    if direction == EAST:
+        return (x + 1, y)
+    else:
+        return (x - 1, y)
 
 
 def main() -> None:

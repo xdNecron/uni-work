@@ -1,0 +1,110 @@
+% Created 2025-12-13 Sat 20:08
+% Intended LaTeX compiler: pdflatex
+\documentclass[letter]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[linewidth=1pt]{mdframed}
+\usepackage{minted}
+\usepackage{lmodern} % Ensures we have the right font
+\usepackage[main=czech, english]{babel}
+\usepackage{csquotes}
+\definecolor{bblue}{HTML}{0645AD}
+\usepackage{titling}
+\setlength{\droptitle}{-6em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+\usepackage[stretch=10]{microtype}
+\usepackage{hyphenat}
+\usepackage{ragged2e}
+\usepackage{subfig} % Subfigures (not needed in Org I think)
+\usepackage{hyperref} % Links
+\usepackage{listings} % Code highlighting
+\usepackage[top=1in, bottom=1.25in, left=1.55in, right=1.55in]{geometry}
+\renewcommand{\baselinestretch}{1.15}
+\usepackage[explicit]{titlesec}
+\pretitle{\begin{center}\fontsize{20pt}{20pt}\selectfont}
+\posttitle{\par\end{center}}
+\preauthor{\begin{center}\vspace{-6bp}\fontsize{14pt}{14pt}\selectfont}
+\postauthor{\par\end{center}\vspace{-25bp}}
+\predate{\begin{center}\fontsize{12pt}{12pt}\selectfont}
+\postdate{\par\end{center}\vspace{0em}}
+\titlespacing\section{0pt}{5pt}{5pt} % left margin, space before section header, space after section header
+\titlespacing\subsection{0pt}{5pt}{-2pt} % left margin, space before subsection header, space after subsection header
+\titlespacing\subsubsection{0pt}{5pt}{-2pt} % left margin, space before subsection header, space after subsection header
+\usepackage{enumitem}
+\setlist{itemsep=-2pt} % or \setlist{noitemsep} to leave space around whole list
+\newcommand{\inF}{\mathcal{F}}
+\usepackage{nopageno}
+\author{Adam El-Dunia}
+\date{\today}
+\title{Zprávy z vystoupení s experty}
+\hypersetup{
+ pdfauthor={Adam El-Dunia},
+ pdftitle={Zprávy z vystoupení s experty},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.34)}, 
+ pdflang={English}}
+\usepackage[style=iso-authoryear,currentlang,backend=bibtex]{biblatex}
+
+\begin{document}
+
+\textbf{Přednášející:} brig. gen. Ing. Radek Haratek, M.S., velitel Informačních a kybernetických sil AČR \\
+\textbf{Datum:} 28. 10. 2025 \\
+\textbf{Téma:} reorganizace velitelství, kybernetický boj, vize do budoucna
+
+Pan brig. gen. Haratek začal svůj výstup komentářem k reorganizaci, jejíž cílem bylo podle něj zahájit změnu v přístupu AČR k boji v kyberprostoru. Jelikož se v kyberprostoru odehrává čím dál více konfliktů, je potřeba disponovat potřebnými kybernetickými silami pro efektivní odražení hrozeb. Součástí reorganizace byla i změna Centra CIRT na 92. skupinu kybernetického boje a slovy pana brig. gen. se z techiků stali bojovníci (par.).
+
+Dále se pan brig. gen. zabýval problematikou kybernetického boje jako takového a jeho propojení s informačním bojem. Rozlišil operace v kyberprostoru na operace \emph{ofenzivní}, \emph{defenzivní} a \emph{psychologické} a u každé vyzdvihl její význam pro vedení informačního boje. Zásadní charakteristikou boje v kyberprostoru obecně je jeho nepřetržitost, protože u nich nedochází k přímému střetu jako v operacích kinetického boje. Často jdou však ruku v ruce, jako např. při útoku IDF na syrskou jadernou elektrárnu. IDF nejprve získala potřebné informace přes kyberšpionáž, následně paralyzovala syrskou protivzdušnou obranu a letadly cíl zlikvidovala.
+
+Pan brig. gen. se nakonec zabýval plány do budoucna pro VeInKyS. Po úspěšném cvičení \emph{Powerful World 2024} je hlavním cílem velitelství rozšířit své řady o nové absolventy a přizpůsobovat se novým technologiím. Byl vyzdvižen také význam spolupráce s civilním sektorem, zejména s NÚKIB, bez které by podle pana brig. gen. nebylo možné efektivně bránit kyberprostor ČR.
+
+Vystoupení pana brig. gen. objasnilo přístup AČR k moderní problematice kybernetického boje. Je dobře, že AČR bere tuto problematiku vážně a snaží se, aby ČR byla v oblasti kybernetického boje konkurenceschopná agresivním hráčům.
+\pagebreak
+
+\textbf{Přednášející:} Ing. Jakub Veselý, veoudcí \textit{GovCERT} Národního úřadu pro kybernetickou a informační bezpečnost \\
+\textbf{Datum:} 18. 11. 2025 \\
+\textbf{Téma:} náplň práce \textit{GovCERTu} a jeho organizační struktura, aktuální trendy kyberútoků, nástroje \textit{GovCERTu}
+
+Pan inženýr nejrpve popsal strukturu \emph{GovCERTu}. Tvoří jej 50 stálých zaměstnatnců, spolu s nimi pak v týmu pracují stážisté. Uvedl, že \emph{GovCERT} samotný stáže nevypisuje, ale nechává dveře otevřené zájemcům a jejich vlastním nápadům. Hlavními body práce týmu jsou reakce na incidenty, penetrační testování a digitální forezní analýza. Tyto služby \emph{GovCERT} poskytuje vládním organizacím a organizacím patřících do kritické infrastruktury ČR.
+
+Dále se pan inženýr zabýval aktuálními trendy kyberútoků v ČR. Až 1/6 všech útoků tvoří ransomwarové útoky, nejčastěji útoky ransomwaru \emph{LockBit}. Kvůli rostoucímu počtu ransomware-as-a-service organizací se tato čísla budou pravděpodobně dále zvyšovat. Uvedl také problematiku phishingových útoků a jejich zvyšující se komplexity, čemuž podle něj přispívají také nástroje AI.
+
+Jako příklad operace státního aktéra v ČR pak pan inženýr představil špinoážní operaci ruské \emph{APT-29} (známé též jako \emph{Cozy Bear}), která byla zahájena právě phishigovou kampaní. V reakci na útok byly všechny nakažené stroje oběti izolovány a malware odstraněn.
+
+Nakonec pan inženýr představil nástroje a metody, které \emph{GovCERT} používá. Připravil si také demonstrační videa, ve kterých ukázal metodu brute-force na prolomení hesla. Referoval také o možnostech překonání zabezpečení při čtení dat na systému \emph{Windows}.
+
+Přednáška pana inženýra byla zaměřena zejména na technickou část kybernetické bezpečnosti. Přiblížla, jak se s hrozbami nakládá na technické úrovni a představila studentům roli \emph{GovCERTu}.
+\pagebreak
+
+\textbf{Přednášející:} pplk. Mgr. Lukáš Vilím, Ph.D. \\
+\textbf{Instituce:} Národní centrála proti terorismu, extremismu a kybernetické kriminalitě SKPV (NCTEKK)\\
+\textbf{Datum:} 9. 12. 2025
+
+Pan Vilím začal svou přednášku představením instituce NCTEKK, vysvětlením její vnitřní hierarhické struktury a objasnil pozici NCTEKK v hierarchii PČR. Ve své přednášce se nadále zabýval zejména odborem kybernetické kriminality. Jako jeho hlavní úkoly vytyčil:
+
+\begin{itemize}
+\item vyšetřování závažné trestné činnosti v kybernetickém prostoru,
+\item vyšetřování kyberterorismu či státního terorismu páchaného v kyberprostoru,
+\item vyšetřování extremistických hnutí působících v kyberprostoru,
+\item vyšetřování organizovaného zločinu v souvislosti s kybernetickou kriminalitou.
+\end{itemize}
+
+Podle něj se alespoň část organizace či páchaní nějakého trestného činu odehrává v kyberprostoru, jelikož kyberprostor poskytuje dokonalé prostředí pro organizaci a komunikaci. Zároveň také odhaluje pachatelům mnoho nových potenciálních cílů uvnitř i vně kyberprostoru. Extremistickým hnutím a teroristickým organizacím zase kyberprostor usnadňuje nábor nových členů a získávání finančních prostředků skrze kryptoměny. 
+
+Následoval zajímavý výklad o problematice získávání důkazních materiálů z dat z kyberprostoru. Existuje totiž mnoho způsobů, jak získávání dat znemožnit nebo výrazně zkomplikovat. Následně je třeba data dobře zpracovat do formy, která odpovídá standardům důkazních materiálů a zároveň je snadno stravitelná pro soudce, kterým často chybí znalosti.
+
+Posledním tématem přednášky byly ransomwarové útoky a jiné běžné formy kyberzločinů, kterými zločinci získají peníze od oběti. Byl představen projekt \emph{No More Ransom}, jehož cílem je umožnit obětem ransomwaru svá data odšifrovat a vyhnout se platbě výkupného.
+
+Vcelku byl výklad obsáhlý a zajímavý, zabýval se aktuálními problémy a přiblížil cíle a činnost NCTEKK.
+\end{document}

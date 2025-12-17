@@ -1,0 +1,55 @@
+* Case Studies
+** Hledání zranitelností
+- Big Sleep od Googlu, Aardvark od OpenAI
+- Modely zaměřené na statickou analýzu kódu
+- Skepse vůči těmto nástrojům při jejich představení, ale např. Big Sleep už má za sebou 2 významné nálezy
+  - memory corruption zranitelnost v SQLite /(první screenshot na dalším slajdu)/
+  - záměna typů v JS V8, která dovolovala útočníkům zneužít zranitelnost heap corruption
+    - heap corruption = poškození dat v paměti, pomocí kterých proces managuje heap
+- Obě zranitelnosti mají svůj záznam v CVE
+
+*** Obrázky
+/Informace hlavně pro tebe./
+- CVE (/Common Vulnerabilities and Exposures) - databáze konkrétních zranitelností
+- CVSS (/Common Vulnerability Scoring System) - nejrozšířenější standard pro vyhodnocování závažnosti zranitelností, současná verze 4.0
+- CWE (/Common Weakness Enumeration/) - kategorizace zranitelností podle charakteru (např. kategorie 197 pro chyby při zkracování čísel)
+** System Monitoring & Incident Response
+- QRadar od IBM, Splunk Phantom, Falcon, MS Sentinel
+  - /schválně bych se zeptal, jestli někdo v publiku zná Falcon. je to nástroj od CrowdStriku, který způsobil incident v roce 24/.
+- Monitorují fungování systémů
+- Detekují anomálie a v případě kybernetického útoku volí příslušnou reakci
+- Reakce jsou na principu spouštění příslušných rutin, které se vybírají podle potřeby
+** Experiment: výkony redteamů
+- HackTheBox uspořádalo tento květen soutěž CTF mezi AI agenty a lidmi
+- nějaké info o soutěži:
+  - zaměřená na kryptografii a reverse engineering
+  - 5 z 8 AI dosáhlo skóre 19/20 nalezených vlajek, což je výsledek srovnatelný s člověkem, nejlepší AI skončilo 20. ze 403
+  - Podle organizátorů se tak AI přímo prosazuje jako konkurenceschopné lidem
+
+* Limitace a problémy
+** Bias
+- AI se naučí předsudky ze vstupních dat, aniž by to tvůrci zamýšleli
+/Zjednodušený příklad, co mě napadl: Kdybyste vytrénovali AI pouze na Bibli, pak bude vše vyhodnocovat na základě "dat" z Bible./
+- Nutno poskytnout dostatečně variabilní dataset (např. přihodit ještě Korán)
+** Halucinace
+- AI špatně vypozoruje vzorce v datech a vyprodukuje nesprávný výstup
+- v praxi by se pak mohlo stát, že si AI ve zprávě o útoku vymyslí nové APT odněkud z Agarthy
+- s halucinacemi úzce souvisí i [[https://www.ibm.com/think/topics/overfitting][_overfitting_]], což je podle /IBM Think/ situace, kdy je model "přetrénovaný" a není schopen předvídání ani zpracování z dat jiných než tréninkových
+  /Ústní citace při přednášení jsou taky důležité. Třeba si tím šplhneš u dědy Navrátila a dostaneš kybermňamku :D/.
+- výzkumníci z OpenAI dokonce došli k závěru, že jsou halucinace nevyhnutelné i s perfektními daty kvůli statistickým a výpočetním limitům
+  - stejně jako lidé, i AI si občas tipne ☺️
+
+** Útok prompt injection
+- útočníci předloží modelu soubor, jehož data obsahují zákeřný prompt
+- může vést například k útokům XSS (/Cross-Site Scripting/ - útočník uloží kód na stránce, ten se pak spustí v prohlížeči oběti)
+- AI je tak možné kompletně přesměrovat a převzít kontrolovat jeho činnost
+- otevírá nový vektor pro útočníky a zároveň je velkým trnem v oku pro obránce
+  
+** Nedostatečný vhled do rozhodování algoritmu
+- U Black Box AI je podle uvedeného zdroje nemožné určit, jakou procedurou došlo k danému výstupu
+- AI je v podstatě jeden velký vyhodnocovací algoritmus, který se rozhoduje na základě nějakých vypozorovaných vah
+- tyto váhy samy o sobě nedávají člověku žádný smysl a tudíž je nemožné je interpretovat
+- jenom bychom tupě zírali na hromadu čísel
+** Ekonomické a ekologické problémy
+- Podle uvedeného zdroje by se AI datacentra zařadila na 11. místo ve světovém žebříčku energetické spotřeby všech států
+- Do roku 2026 se očekává spotřeba 1050 terrawatthodin, což by centra posunulo na 5. příčku

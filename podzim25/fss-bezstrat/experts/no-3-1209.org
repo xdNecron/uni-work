@@ -1,0 +1,55 @@
+#+title: Vystoupení experta č.3
+#+subtitle: pplk. Mgr. Lukáš Vilím, Ph.D.
+#+setupfile: ~/.dotfiles/.config/doom/setupfiles/latex-default-cs.org
+#+options: title:nil toc:nil
+
+* Struktura :noexport:
+- hierarchická struktura NCTEKK
+- úkoly odboru kybernetické kriminality
+- terorismus v kyberprostoru
+- kyberkriminalita
+  - zajišťování důkazních materiálů
+- ransomware
+
+* Notes :noexport:
+Budapešťská smlouva o kybernetické bezpečnosti
+
+Úkoly odboru kybernetické kriminality:
+- vyšetřování závažné trestné činnosti v kybernetickém prostoryu, vč. útoků na kritickou infrastrukturu a významné informační systémy
+- vyšetřování kyberterorismu či státního terorismu páchaného v kyberprostoru
+- vyšetřování organizovaného zločinu v souvislosti s kybernetickou kriminalitou
+
+** Kyberkriminalita
+"ostatní" kyberkriminalia, běžné zločiny skrz kyberprostor
+
+*** Digitální stopy
+Problémy
+- nestálost
+- dostupnost (dosažitelnost)
+- proces zajištění
+- reprodukovatelnost
+
+* Text
+#+begin_export latex
+\textbf{Přednášející:} pplk. Mgr. Lukáš Vilím, Ph.D. \\
+\textbf{Instituce:} Národní centrála proti terorismu, extremismu a kybernetické kriminalitě SKPV (NCTEKK)\\
+\textbf{Datum:} 9. 12. 2025
+#+end_export
+
+Pan Vilím začal svou přednášku představením instituce NCTEKK, vysvětlením její vnitřní hierarhické struktury a objasnil pozici NCTEKK v hierarchii PČR. Ve své přednášce se nadále zabýval zejména odborem kybernetické kriminality. Jako jeho hlavní úkoly vytyčil:
+
+- vyšetřování závažné trestné činnosti v kybernetickém prostoru,
+- vyšetřování kyberterorismu či státního terorismu páchaného v kyberprostoru,
+- vyšetřování extremistických hnutí působících v kyberprostoru,
+- vyšetřování organizovaného zločinu v souvislosti s kybernetickou kriminalitou.
+  
+Podle něj se alespoň část organizace či páchaní nějakého trestného činu odehrává v kyberprostoru, jelikož kyberprostor poskytuje dokonalé prostředí pro organizaci a komunikaci. Zároveň také odhaluje pachatelům mnoho nových potenciálních cílů uvnitř i vně kyberprostoru. Extremistickým hnutím a teroristickým organizacím zase kyberprostor usnadňuje nábor nových členů a získávání finančních prostředků skrze kryptoměny. 
+
+Následoval zajímavý výklad o problematice získávání důkazních materiálů z dat z kyberprostoru. Existuje totiž mnoho způsobů, jak získávání dat znemožnit nebo výrazně zkomplikovat. Následně je třeba data dobře zpracovat do formy, která odpovídá standardům důkazních materiálů a zároveň je snadno stravitelná pro soudce, kterým často chybí znalosti.
+
+Posledním tématem přednášky byly ransomwarové útoky a jiné běžné formy kyberzločinů, kterými zločinci získají peníze od oběti. Byl představen projekt /No More Ransom/, jehož cílem je umožnit obětem ransomwaru svá data odšifrovat a vyhnout se platbě výkupného.
+
+Vcelku byl výklad obsáhlý a zajímavý, zabýval se aktuálními problémy a přiblížil cíle a činnost NCTEKK.
+
+
+

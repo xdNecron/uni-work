@@ -1,6 +1,5 @@
 from ib111 import week_08  # noqa
 
-
 # † Implementujte co nejefektivněji čistou funkci ‹unique›, která
 # vrátí seznam unikátních prvků ze vzestupně seřazeného seznamu
 # ‹values›. Vstupní seznam je reprezentován třídou, která poskytuje
@@ -9,8 +8,30 @@ from ib111 import week_08  # noqa
 # vzestupně seřazený. Funkci je možné napsat efektivněji než s lineární
 # složitostí.
 
+
 def unique(values: 'CountingList') -> list[int]:
-    pass
+
+    res: list[int] = []
+    next_id = 0
+
+    while next_id < values.size():
+        current = values.get(next_id)
+        res.append(current)
+
+        low = next_id
+        high = values.size()
+
+        while low < high:
+            mid = (low + high) // 2
+
+            if values.get(mid) > current:
+                high = mid
+            else:
+                low = mid + 1
+
+        next_id = low
+
+    return res
 
 
 def main() -> None:

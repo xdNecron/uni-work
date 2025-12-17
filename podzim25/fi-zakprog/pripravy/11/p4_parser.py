@@ -54,7 +54,48 @@ class Itemize:
 # řádek.
 
 def parse_lists(filename: str) -> list[Itemize]:
-    pass
+    with open(filename, "r") as f:
+        contents: list[str] = f.read().split("\n")
+
+    lists: list[Itemize] = []
+    parents: list[Itemize | Item] = []
+    levels: list[int] = []
+
+    for line in contents:
+        new_level = level(line)
+
+        if new_level == 0 and line != "":
+            new: Itemize = Itemize(line)
+            lists.append(new)
+            parents.append(new)
+            levels.append(0)
+        elif new_level > 0:
+            new_item: Item = Item(line.split("- ")[1])
+
+            while levels[-1] >= new_level:
+                parents.pop()
+                levels.pop()
+
+            parent = parents[-1]
+
+            if isinstance(parent, Itemize):
+                parent.items.append(new_item)
+            else:
+                parent.sublists.append(new_item)
+
+            parents.append(new_item)
+            levels.append(new_level)
+
+    return lists
+
+
+def level(item: str) -> int:
+    i = 0
+    for char in item:
+        if char != " ":
+            return i
+        i += 1
+    return 0
 
 
 def main() -> None:

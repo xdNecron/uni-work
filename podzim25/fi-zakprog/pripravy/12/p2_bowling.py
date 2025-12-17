@@ -49,7 +49,26 @@ from ib111 import week_12  # noqa
 
 
 def bowling_score(rolls: list[int]) -> int:
-    pass
+    score: int = 0
+    i = 0
+
+    for _ in range(10):
+        roll = rolls[i]
+
+        if roll == 10:
+            score += 10 + rolls[i + 1] + rolls[i + 2]
+            i += 1
+        else:
+            rnd = rolls[i] + rolls[i + 1]
+
+            if rnd < 10:
+                score += rnd
+            else:
+                score += rnd + rolls[i + 2]
+
+            i += 2
+
+    return score
 
 
 def main() -> None:

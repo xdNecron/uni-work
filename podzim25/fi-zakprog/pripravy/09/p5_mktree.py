@@ -40,7 +40,22 @@ def example_tree() -> TreeDict:
 #  3. žádný uzel není svým vlastním (přímým) potomkem.
 
 def is_tree(tree: TreeDict) -> bool:
-    pass
+    if 1 not in tree:
+        return False
+
+    found: set[int] = set()
+
+    for node, children in tree.items():
+        for child in children:
+            if child == node or child == 1 or child not in tree:
+                return False
+
+            if child in found:
+                return False
+
+            found.add(child)
+
+    return len(found) == len(tree) - 1
 
 
 # Dále napište čistou funkci ‹make_tree›, která ze zadaného
@@ -54,8 +69,28 @@ class Tree:
         self.children = children
 
 
+def build_subtree_dict(key: int, tree: TreeDict,
+                       sub: TreeDict) -> None:
+    sub[key] = tree[key]
+
+    for child in sub[key]:
+        build_subtree_dict(child, tree, sub)
+
+
 def make_tree(tree: TreeDict) -> Tree:
-    pass
+    val = min(tree.keys())
+    children: list[int] = tree[val]
+    res_tree = Tree(val, [])
+
+    if children == []:
+        return res_tree
+
+    for child in children:
+        subtree: TreeDict = {}
+        build_subtree_dict(child, tree, subtree)
+        res_tree.children.append(make_tree(subtree))
+
+    return res_tree
 
 
 def main() -> None:

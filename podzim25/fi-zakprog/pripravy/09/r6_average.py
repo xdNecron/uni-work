@@ -18,7 +18,26 @@ def leaf() -> Tree:
 # K řešení úlohy je postačující projít strom jen jednou.
 
 def average_branch_len(tree) -> float:
-    pass
+    params: list[int] = [0, 0]
+    average_branch_len_rec(tree, params)
+    print(params)
+
+    if params[1] > 0:
+        print(params[0] / float(params[1]))
+        return params[0] / float(params[1])
+
+    return 0
+
+
+def average_branch_len_rec(tree, params: list[int]) -> None:
+    if tree is None:
+        params[1] += 1
+        return
+
+    params[0] += 1
+
+    average_branch_len_rec(tree.right, params)
+    average_branch_len_rec(tree.left, params)
 
 
 def main() -> None:

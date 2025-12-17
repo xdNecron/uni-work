@@ -5,7 +5,18 @@ from ib111 import week_08  # noqa
 # upraví vstupní seznam).
 
 def selectsort(num_list: list[int]) -> None:
-    pass
+
+    for i in range(len(num_list)):
+        min_value = num_list[i]
+        pop_id = i
+
+        for j in range(i, len(num_list)):
+            if num_list[j] < min_value:
+                min_value = num_list[j]
+                pop_id = j
+
+        num_list.insert(i, min_value)
+        num_list.pop(pop_id + 1)
 
 
 def main() -> None:

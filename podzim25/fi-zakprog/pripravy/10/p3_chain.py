@@ -8,7 +8,33 @@ from ib111 import week_10  # noqa
 # předchozí. Čísla se v posloupnosti nesmí opakovat.
 
 def elven_chain(numbers: set[int], length: int) -> bool:
-    pass
+    work_set: set[int] = numbers.copy()
+    return check_links(work_set, length, -1)
+
+
+def check_links(chain: set[int], to_find: int, last_tail: int) -> bool:
+    if to_find == 0:
+        return True
+
+    for link in chain:
+        new = chain.copy()
+        new.remove(link)
+
+        if last_tail > -1:
+            if get_elv_head(link) == last_tail and  \
+               check_links(new, to_find - 1, link % 11):
+                return True
+        else:
+            if check_links(new, to_find - 1, link % 11):
+                return True
+
+    return False
+
+
+def get_elv_head(n: int) -> int:
+    while n > 10:
+        n //= 11
+    return n
 
 
 def main() -> None:

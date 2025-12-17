@@ -45,10 +45,91 @@ State = dict[Position, int]
 # množinu „otrávených“ pozic ‹poison› a počet kol ‹generations› a vrátí stav
 # světa po zadaném počtu kol.
 
+def get_neighbours(position: Position) -> list[Position]:
+    x, y = position
+
+    return [
+        (x + 1, y),
+        (x - 1, y),
+        (x, y + 1),
+        (x, y - 1),
+        (x + 1, y + 1),
+        (x - 1, y + 1),
+        (x + 1, y - 1),
+        (x - 1, y - 1)
+    ]
+
+
+def check_alive(pos: Position, neighbours: list[Position],
+                state: State, poison: set[Position]) -> bool:
+    alive: int = 0
+
+    for n in neighbours:
+        if n in state and state[n] < 3:
+            alive += 1
+
+    return 5 >= alive >= 3 and pos not in poison
+
+
+def check_new_cell(pos: Position, neighbours: list[Position],
+                   state: State, poison: set[Position]) -> tuple[bool, int]:
+    b_count = 0
+    o_count = 0
+
+    for n in neighbours:
+        if n in state:
+            if state[n] == 1:
+                b_count += 1
+            if state[n] == 2:
+                o_count += 1
+
+    return (b_count + o_count == 3 and o_count != b_count
+            and pos not in poison, 1 if b_count > o_count else 2)
+
+
 def evolve(initial: State, poison: set[Position],
            generations: int) -> State:
-    pass
+    state: State = initial.copy()
+    poisoned: set[Position] = poison.copy()
 
+    for i in poison:
+        for j in get_neighbours(i):
+            poisoned.add(j)
+
+    for _ in range(generations):
+        new_state = state.copy()
+
+        pos_to_check: set[Position] = set()
+        pos_dead: set[Position] = set()
+
+        for pos in state.keys():
+            if state[pos] < 3:
+                pos_to_check.add(pos)
+                pos_to_check.update(get_neighbours(pos))
+            else:
+                pos_dead.add(pos)
+
+        for pos in pos_to_check:
+            cell: int = state.get(pos, 0)
+
+            if 3 > cell > 0:
+                if not check_alive(pos, get_neighbours(pos), state, poisoned):
+                    new_state[pos] = 3
+            elif cell == 0:
+                is_new, col = check_new_cell(pos, get_neighbours(pos),
+                                             state, poisoned)
+                if is_new:
+                    new_state[pos] = col
+
+        for pos in pos_dead:
+            if 6 > state[pos] >= 3:
+                new_state[pos] += 1
+            else:
+                new_state.pop(pos)
+
+        state = new_state
+
+    return state
 
 # Pro vizualizaci je vám k dispozici soubor ‹game_life.py›, který vložte do
 # stejného adresáře, jako je soubor s vaším řešením. Na začátku tohoto souboru
@@ -59,7 +140,6 @@ def evolve(initial: State, poison: set[Position],
 
 def main() -> None:
     square = {(3, 3): 1, (3, 4): 2, (4, 4): 1, (4, 3): 2}
-
     assert evolve(square, set(), 1000) == square
 
     assert evolve(square, {(3, 3)}, 1) \
